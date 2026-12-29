@@ -48,3 +48,55 @@ class Solution
         Console.WriteLine(sol.MinimumSwaps(new int[] {1,3,5,2,4,6,7})); // Output: 3
     }
 }
+
+
+///---_----------------------------------------
+
+using System;
+
+class Solution2
+{
+    public int MinimumSwaps(int[] arr)
+    {
+        int swaps = 0;
+        int n = arr.Length;
+
+        // Create a position map: value → index
+        int[] pos = new int[n + 1];
+        for (int i = 0; i < n; i++)
+            pos[arr[i]] = i;
+
+        for (int i = 0; i < n; i++)
+        {
+            // Correct value at index i should be i+1
+            while (arr[i] != i + 1)
+            {
+                int correctVal = i + 1;
+                int toSwapIdx = pos[correctVal];
+
+                // Swap arr[i] with arr[toSwapIdx]
+                int temp = arr[i];
+                arr[i] = arr[toSwapIdx];
+                arr[toSwapIdx] = temp;
+
+                // Update positions
+                pos[temp] = toSwapIdx;
+                pos[correctVal] = i;
+
+                swaps++;
+            }
+        }
+
+        return swaps;
+    }
+
+    static void Main()
+    {
+        Solution sol = new Solution();
+
+        Console.WriteLine(sol.MinimumSwaps(new int[] {4,3,1,2})); // Output: 3
+        Console.WriteLine(sol.MinimumSwaps(new int[] {2,3,4,1,5})); // Output: 3
+        Console.WriteLine(sol.MinimumSwaps(new int[] {1,3,5,2,4,6,7})); // Output: 3
+    }
+}
+
